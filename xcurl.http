@@ -1,0 +1,49 @@
+
+### post user1 to the database endpoint
+POST http://localhost:4004/odata/v4/database/Users
+Content-Type: application/json
+
+{
+  "externalID": "123",
+  "name": "John Doe",
+  "email": "john@example.com",
+  "identifications": [
+    {
+      "type": "PASSPORT",
+      "number": "43210987"
+    },
+    {
+      "type": "NATIONAL_ID",
+      "number": "GF4321098"
+    }
+  ]
+}
+
+### post user2 to the database endpoint
+POST http://localhost:4004/odata/v4/database/Users
+Content-Type: application/json
+
+{
+  "externalID": "123",
+  "name": "Not How Doe",
+  "email": "johon@example1.com",
+  "identifications": [
+    {
+      "type": "PASSPORT",
+      "number": "564321098"
+    },
+    {
+      "type": "NATIONAL_ID",
+      "number": "AD7654321"
+    }
+  ]
+}
+
+
+
+### get users from the database endpoint
+GET http://localhost:4004/odata/v4/database/Users
+### get users from the database endpoint
+GET http://localhost:4004/odata/v4/database/Users?$expand=identifications
+### get users from the database endpoint
+GET http://localhost:4004/odata/v4/database/Users?$filter=name eq 'John Dig'

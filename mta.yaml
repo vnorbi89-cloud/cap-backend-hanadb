@@ -1,0 +1,53 @@
+_schema-version: "3.2"
+ID: cap-backend
+version: 1.0.0
+
+modules:
+
+  - name: cap-c4c-srv
+    type: nodejs
+    path: gen/srv
+    parameters:
+      memory: 512M
+      disk-quota: 2G
+      buildpack: nodejs_buildpack
+    requires:
+      - name: cap-db
+      - name: cap-c4c-xsuaa
+      - name: cap-c4c-destination
+    deployed-after:
+      - cap-db-deployer
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+
+  - name: cap-db-deployer
+    type: hdb
+    path: gen/db
+    parameters:
+      buildpack: nodejs_buildpack
+    requires:
+      - name: cap-db
+
+
+resources:
+
+  - name: cap-c4c-xsuaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+
+  - name: cap-c4c-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+
+  - name: cap-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
